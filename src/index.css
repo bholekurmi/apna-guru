@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.hero {
+  background: #173b67;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.hero p {
+  margin: 6px 0 0;
+}
+
+.tagline {
+  font-size: 1.35rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 3px solid transparent;
+  border-radius: 18px;
+  font: inherit;
+  text-align: left;
+  color: #111;
+  cursor: pointer;
+}
+
+.card strong {
+  font-size: 1.2rem;
+}
+
+.icon {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.school { background: #e8f1fe; }
+.digital { background: #eaf6ea; }
+.farming { background: #fef1dc; }
+.guru { background: #f5eafe; }
+
+.card[aria-pressed="true"] {
+  border-color: #f2a900;
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ask label {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ask textarea,
+.ask button {
+  font: inherit;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.ask textarea {
+  background: #111;
+  color: #fff;
+  border: 1px solid #666;
+  resize: vertical;
+}
+
+.ask button {
+  background: #f2a900;
+  color: #111;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
