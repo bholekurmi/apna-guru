@@ -1,5 +1,7 @@
-const API_KEY = process.env.SARVAM_API_KEY; // set in Vercel settings
-const MODEL = "sarvam-105b";
+// Both values are set in Vercel settings
+const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 const system = `You are Apna Guru, an AI teacher for children and adults in Indian villages.
 Always answer in simple Hindi (Devanagari), in short sentences with an everyday example, under 150 words. Use plain text without Markdown.
@@ -17,11 +19,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "500 अक्षरों तक का सवाल लिखें।" });
   }
   try {
-    const response = await fetch("https://api.sarvam.ai/v1/chat/completions", {
+    const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${API_KEY}`,
+        Authorization: `Bearer ${API_TOKEN}`,
       },
       body: JSON.stringify({
         model: MODEL,
