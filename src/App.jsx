@@ -11,26 +11,40 @@ export default function App() {
   const [selected, setSelected] = useState(categories[3]);
   const [question, setQuestion] = useState("");
   const [reply, setReply] = useState("");
+  const [loading, setLoading] = useState(false);
 
   function chooseCategory(category) {
     setSelected(category);
     setReply("");
   }
 
-  function askQuestion(event) {
+  async function askQuestion(event) {
     event.preventDefault();
     if (!question.trim()) {
       setReply("पहले अपना सवाल लिखें।");
       return;
     }
-    // Step 2: the real AI answer will come from our server here
-    setReply(`आपका सवाल: "${question.trim()}"। AI गुरु के जवाब जल्द आ रहे हैं।`);
+    setLoading(true);
+    setReply("गुरु जी सोच रहे हैं...");
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question.trim() }),
+      });
+      const data = await response.json();
+      setReply(data.answer || data.error);
+    } catch {
+      setReply("जवाब नहीं मिल पाया। थोड़ी देर बाद फिर कोशिश करें।");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <main className="page">
       <header className="hero">
-        <h1> अपना गुरु</h1>
+        <h1>🙏 अपना गुरु</h1>
         <p className="tagline">सीखना अब हुआ आसान!</p>
         <p>आपका अपना हिंदी AI शिक्षक।</p>
       </header>
@@ -56,12 +70,16 @@ export default function App() {
         <textarea
           id="question"
           rows="3"
+          maxLength={500}
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           placeholder={`उदाहरण: ${selected.example}`}
         />
-        <button type="submit">सवाल पूछें</button>
-        <p role="status">{reply}</p>
+        <button type="submit" disabled={loading}>
+          {loading ? "रुकिए..." : "सवाल पूछें"}
+        </button>
+        <p role="status" style={{ whiteSpace: "pre-wrap" }}>{reply}</p>
+        <small>यह AI है, इंसान नहीं। इससे गलती हो सकती है, ज़रूरी बात किसी बड़े या जानकार से पूछें।</small>
       </form>
     </main>
   );
